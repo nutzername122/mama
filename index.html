@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wunderschöne Animationen für Mama</title>
+<style>
+  /* Reset */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to top, #ffecd2 0%, #fcb69f 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-size: 200% 200%;
+    animation: sunriseBG 20s ease-in-out forwards;
+  }
+  @keyframes sunriseBG {
+    0% {
+      background-position: 0% 100%;
+    }
+    100% {
+      background-position: 0% 0%;
+    }
+  }
+
+  /* Glow container */
+  #container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.7));
+    user-select: none;
+  }
+
+  /* Heart base */
+  #heart {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 150px; height: 150px;
+    background: radial-gradient(circle at center, #ff3b6e 0%, #c70039 70%);
+    transform: translate(-50%, -50%) rotate(-45deg);
+    border-radius: 50% 50% 0 0;
+    box-shadow:
+      0 0 20px #ff3b6e,
+      inset 0 0 30px #ff6f91;
+    animation: glowPulse 3s ease-in-out infinite;
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+  }
+  #heart::before,
+  #heart::after {
+    content: "";
+    position: absolute;
+    width: 150px; height: 150px;
+    background: radial-gradient(circle at center, #ff3b6e 0%, #c70039 70%);
+    border-radius: 50%;
+    box-shadow:
+      0 0 20px #ff3b6e,
+      inset 0 0 30px #ff6f91;
+  }
+  #heart::before {
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+  }
+  #heart::after {
+    top: 50%; left: 0;
+    transform: translateY(-50%);
+  }
+
+  @keyframes glowPulse {
+    0%, 100% {
+      box-shadow:
+        0 0 20px #ff3b6e,
+        inset 0 0 30px #ff6f91;
+    }
+    50% {
+      box-shadow:
+        0 0 40px #ff6f91,
+        inset 0 0 50px #ff3b6e;
+    }
+  }
+
+  /* Glow text */
+  #glowText {
+    position: absolute;
+    top: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5rem;
+    color: #ff3b6e;
+    text-shadow:
+      0 0 10px #ff3b6e,
+      0 0 20px #ff6f91,
+      0 0 30px #ff3b6e;
+    opacity: 0;
+    animation: fadeInGlow 3s ease forwards 1.5s;
+  }
+  @keyframes fadeInGlow {
+    to {opacity: 1;}
+  }
+
+  /* Background slow movement */
+  #backgroundStars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: -2;
+    background: radial-gradient(circle at center, #fff 1px, transparent 1.5px) repeat;
+    background-size: 50px 50px;
+    animation: starMove 60s linear infinite;
+    opacity: 0.15;
+  }
+  @keyframes starMove {
+    0% {background-position: 0 0;}
+    100% {background-position: 100px 100px;}
+  }
+
+  /* Heart explosion container */
+  #heartExplosion {
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    overflow: visible;
+    transform-style: preserve-3d;
+    perspective: 800px;
+    z-index: 10;
+  }
+
+  /* Confetti container */
+  #confettiContainer {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 9;
+  }
+
+  /* Gift box */
+  #giftBox {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, #c70039, #ff3b6e);
+    border-radius: 20px;
+    box-shadow: 0 0 20px #ff3b6e;
+    cursor: pointer;
+    display: none;
+    z-index: 20;
+    user-select: none;
+  }
+  #giftBox::before {
+    content: "";
+    position: absolute;
+    top: 40%; left: 50%;
+    width: 70%; height: 20%;
+    background: #fff;
+    border-radius: 10px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px #ff3b6e;
+  }
+  #giftBox::after {
+    content: "";
+    position: absolute;
+    top: 10%; left: 50%;
+    width: 20%; height: 70%;
+    background: #fff;
+    border-radius: 10px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px #ff3b6e;
+  }
+
+  /* Gift box open animation */
+  #giftBox.open {
+    animation: giftOpen 1.5s forwards;
+  }
+  @keyframes giftOpen {
+    0% {transform: scale(1) rotate(0);}
+    50% {transform: scale(1.2) rotate(15deg);}
+    100% {transform: scale(1) rotate(0);}
+  }
+
+  /* Floating hearts */
+  .floatingHeart {
+    position: fixed;
+    bottom: -50px;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle at center, #ff3b6e 0%, #c70039 70%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform: rotate(-45deg);
+    opacity: 0.8;
+    animation: floatUp linear forwards;
+    filter: drop-shadow(0 0 5px #ff3b6e);
+  }
+  .floatingHeart::before,
+  .floatingHeart::after {
+    content: "";
+    position: absolute;
+    width: 30px; height: 30px;
+    background: radial-gradient(circle at center, #ff3b6e 0%, #c70039 70%);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 5px #ff3b6e);
+  }
+  .floatingHeart::before {
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+  }
+  .floatingHeart::after {
+    top: 50%; left: 0;
+    transform: translateY(-50%);
+  }
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) rotate(-45deg);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(-120vh) rotate(45deg);
+      opacity: 0;
+    }
+  }
+
+  /* Glitzer Partikel */
+  .glitterParticle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #fff, #ff3b6e);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 6px #ff3b6e);
+    opacity: 0.9;
+    animation: glitterMove 1.5s ease forwards;
+  }
+  @keyframes glitterMove {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate(calc(var(--x) * 1px), calc(var(--y) * -1px)) scale(0);
+      opacity: 0;
+    }
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 20px;
+    background: linear-gradient(45deg, #ff3b6e, #c70039);
+    opacity: 0.9;
+    border-radius: 3px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Rosenblätter */
+  .rosePetal {
+    position: fixed;
+    width: 25px;
+    height: 15px;
+    background: radial-gradient(circle at center, #ff3b6e 0%, #c70039 80%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0.8;
+    animation: petalFall linear forwards;
+  }
+  @keyframes petalFall {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* 3D Herzen */
+  #floating3DHearts {
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 300px; height: 300px;
+    transform-style: preserve-3d;
+    perspective: 800px;
+    pointer-events: none;
+    z-index: 15;
+  }
+  .heart3D {
+    position: absolute;
+    width: 50px; height: 50px;
+    background: radial-gradient(circle at center, #ff3b6e 0%, #c70039 70%);
+    border-radius: 50% 50% 0 0;
+    transform-origin: center bottom;
+    box-shadow:
+      0 0 10px #ff3b6e,
+      inset 0 0 15px #ff6f91;
+  }
+  .heart3D::before,
+  .heart3D::after {
+    content: "";
+    position: absolute;
+    width: 50px; height: 50px;
+    background: radial-gradient(circle at center, #ff3b6e 0%, #c70039 70%);
+    border-radius: 50%;
+    box-shadow:
+      0 0 10px #ff3b6e,
+      inset 0 0 15px #ff6f91;
+  }
+  .heart3D::before {
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+  }
+  .heart3D::after {
+    top: 50%; left: 0;
+    transform: translateY(-50%);
+  }
+
+  /* Sterne */
+  #starsContainer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .star {
+    position: absolute;
+    background: radial-gradient(circle, #fff 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: starTwinkle 3s ease-in-out infinite;
+  }
+  @keyframes starTwinkle {
+    0%, 100% {opacity: 0.8;}
+    50% {opacity: 0.3;}
+  }
+
+  /* Magischer Glow */
+  .magicGlow {
+    filter: drop-shadow(0 0 10px #ff3b6e) drop-shadow(0 0 20px #ff6f91);
+  }
+
+  /* Tag-Nacht Wechsel */
+  #dayNightOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: linear-gradient(to bottom, #fcb69f 0%, #ffecd2 100%);
+    pointer-events: none;
+    z-index: -1;
+    animation: dayToNight 10s forwards;
+  }
+  @keyframes dayToNight {
+    0% {
+      background: linear-gradient(to bottom, #fcb69f 0%, #ffecd2 100%);
+    }
+    100% {
+      background: linear-gradient(to bottom, #0b0c10 0%, #1f2833 100%);
+    }
+  }
+
+  /* Feuerwerk */
+  #fireworksContainer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  /* Glassmorphism Container */
+  .glass-container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px 0 rgba(255, 59, 59, 0.37);
+    padding: 2rem;
+    max-width: 400px;
+    margin: 1rem auto;
+    color: #fff;
+    text-align: center;
+  }
+
+  /* Schwebende Blasen */
+  .bubble {
+    position: fixed;
+    bottom: -50px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #ff3b6e 0%, transparent 70%);
+    opacity: 0.3;
+    animation: bubbleRise linear forwards;
+  }
+  @keyframes bubbleRise {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0.3;
+    }
+    100% {
+      transform: translateY(-110vh) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  /* Blumenanimationen */
+  .flower {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at center, #ff3b6e 0%, #c70039 80%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0.8;
+    animation: flowerFall linear forwards;
+  }
+  @keyframes flowerFall {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Schmetterlinge */
+  .butterfly {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at center, #ff3b6e 0%, #c70039 90%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0.9;
+    animation: butterflyFly 10s linear infinite;
+  }
+  @keyframes butterflyFly {
+    0% {
+      transform: translate(-10vw, 100vh) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(110vw, -10vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  /* Wolken */
+  .cloud {
+    position: fixed;
+    background: #fff;
+    border-radius: 50% / 50%;
+    opacity: 0.15;
+    filter: drop-shadow(0 0 10px #fff);
+    animation: cloudMove linear infinite;
+  }
+  .cloud1 {
+    width: 150px;
+    height: 80px;
+    top: 10vh;
+    left: -200px;
+    animation-duration: 80s;
+  }
+  .cloud2 {
+    width: 200px;
+    height: 100px;
+    top: 25vh;
+    left: -300px;
+    animation-duration: 100s;
+  }
+  @keyframes cloudMove {
+    0% {transform: translateX(0);}
+    100% {transform: translateX(120vw);}
+  }
+
+  /* Leuchtende Sterne */
+  .glowingStar {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #fff 0%, transparent 70%);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 6px #ff3b6e);
+    opacity: 0.8;
+    animation: starTwinkle 3s ease-in-out infinite;
+  }
+  @keyframes starTwinkle {
+    0%, 100% {opacity: 0.8;}
+    50% {opacity: 0.3;}
+  }
+</style>
+</head>
+<body>
+
+<div id="backgroundStars"></div>
+
+<div id="container" aria-label="Herz Animation" role="button" tabindex="0" aria-pressed="false" title="Klicke das Herz">
+  <div id="heart"></div>
+  <div id="glowText">❤️</div>
+</div>
+
+<div id="heartExplosion"></div>
+<div id="confettiContainer"></div>
+<div id="floating3DHearts"></div>
+<div id="starsContainer"></div>
+<div id="dayNightOverlay"></div>
+<div id="fireworksContainer"></div>
+<div id="giftBox" title="Geschenkbox"></div>
+
+<script>
+  // Globals
+  const container = document.getElementById('container');
+  const heart = document.getElementById('heart');
+  const glowText = document.getElementById('glowText');
+  const heartExplosion = document.getElementById('heartExplosion');
+  const confettiContainer = document.getElementById('confettiContainer');
+  const floating3DHearts = document.getElementById('floating3DHearts');
+  const starsContainer = document.getElementById('starsContainer');
+  const dayNightOverlay = document.getElementById('dayNightOverlay');
+  const fireworksContainer = document.getElementById('fireworksContainer');
+  const giftBox = document.getElementById('giftBox');
+
+  let clickCount = 0;
+
+  // Helper: create element with class
+  function createEl(tag, cls) {
+    const el = document.createElement(tag);
+    if(cls) el.className = cls;
+    return el;
+  }
+
+  // Animate floating hearts
+  function createFloatingHeart() {
+    const heartEl = createEl('div', 'floatingHeart');
+    heartEl.style.left = Math.random() * 100 + 'vw';
+    heartEl.style.animationDuration = (5 + Math.random() * 5) + 's';
+    heartEl.style.animationDelay = (Math.random() * 5) + 's';
+    heartExplosion.appendChild(heartEl);
+    setTimeout(() => heartEl.remove(), 10000);
+  }
+
+  // Animate glitter particles
+  function createGlitter() {
+    for(let i=0; i<30; i++) {
+      const glitter = createEl('div', 'glitterParticle');
+      glitter.style.left = Math.random() * window.innerWidth + 'px';
+      glitter.style.top = window.innerHeight + 'px';
+      glitter.style.setProperty('--x', (Math.random()*200 - 100).toFixed(0));
+      glitter.style.setProperty('--y', (Math.random()*200 + 100).toFixed(0));
+      glitter.style.animationDuration = (1 + Math.random()) + 's';
+      heartExplosion.appendChild(glitter);
+      setTimeout(() => glitter.remove(), 1500);
+    }
+  }
+
+  // Animate confetti
+  function createConfetti() {
+    for(let i=0; i<100; i++) {
+      const confetti = createEl('div', 'confetti');
+      confetti.style.left = Math.random() * window.innerWidth + 'px';
+      confetti.style.animationDuration = (3 + Math.random() * 3) + 's';
+      confetti.style.animationDelay = (Math.random() * 3) + 's';
+      confettiContainer.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 6000);
+    }
+  }
+
+  // Animate rose petals
+  function createRosePetals() {
+    for(let i=0; i<50; i++) {
+      const petal = createEl('div', 'rosePetal');
+      petal.style.left = Math.random() * window.innerWidth + 'px';
+      petal.style.animationDuration = (5 + Math.random() * 5) + 's';
+      petal.style.animationDelay = (Math.random() * 5) + 's';
+      confettiContainer.appendChild(petal);
+      setTimeout(() => petal.remove(), 10000);
+    }
+  }
+
+  // Animate 3D hearts
+  function create3DHearts() {
+    floating3DHearts.innerHTML = '';
+    const count = 12;
+    for(let i=0; i<count; i++) {
+      const heart3D = createEl('div', 'heart3D');
+      const angle = (360 / count) * i;
+      heart3D.style.transform = `rotateY(${angle}deg) translateZ(120px) rotate(-45deg)`;
+      floating3DHearts.appendChild(heart3D);
+    }
+  }
+
+  // Animate stars
+  function createStars() {
+    starsContainer.innerHTML = '';
+    for(let i=0; i<200; i++) {
+      const star = createEl('div', 'star');
+      star.style.width = star.style.height = (1 + Math.random()*2) + 'px';
+      star.style.top = Math.random() * window.innerHeight + 'px';
+      star.style.left = Math.random() * window.innerWidth + 'px';
+      star.style.animationDuration = (2 + Math.random()*3) + 's';
+      starsContainer.appendChild(star);
+    }
+  }
+
+  // Animate bubbles
+  function createBubbles() {
+    for(let i=0; i<30; i++) {
+      const bubble = createEl('div', 'bubble');
+      bubble.style.left = Math.random() * window.innerWidth + 'px';
+      bubble.style.width = bubble.style.height = (10 + Math.random()*30) + 'px';
+      bubble.style.animationDuration = (5 + Math.random()*5) + 's';
+      bubble.style.animationDelay = (Math.random()*5) + 's';
+      document.body.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 10000);
+    }
+  }
+
+  // Animate flowers
+  function createFlowers() {
+    for(let i=0; i<20; i++) {
+      const flower = createEl('div', 'flower');
+      flower.style.left = Math.random() * window.innerWidth + 'px';
+      flower.style.animationDuration = (6 + Math.random()*6) + 's';
+      flower.style.animationDelay = (Math.random()*6) + 's';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 12000);
+    }
+  }
+
+  // Animate butterflies
+  function createButterflies() {
+    for(let i=0; i<10; i++) {
+      const butterfly = createEl('div', 'butterfly');
+      butterfly.style.animationDelay = (i * 2) + 's';
+      document.body.appendChild(butterfly);
+      setTimeout(() => butterfly.remove(), 20000);
+    }
+  }
+
+  // Animate clouds
+  function createClouds() {
+    const cloud1 = createEl('div', 'cloud cloud1');
+    const cloud2 = createEl('div', 'cloud cloud2');
+    document.body.appendChild(cloud1);
+    document.body.appendChild(cloud2);
+  }
+
+  // Animate glowing stars
+  function createGlowingStars() {
+    for(let i=0; i<50; i++) {
+      const star = createEl('div', 'glowingStar');
+      star.style.width = star.style.height = (1 + Math.random()*3) + 'px';
+      star.style.top = Math.random() * window.innerHeight + 'px';
+      star.style.left = Math.random() * window.innerWidth + 'px';
+      star.style.animationDuration = (2 + Math.random()*3) + 's';
+      document.body.appendChild(star);
+    }
+  }
+
+  // Vibration helper
+  function vibrateDevice(duration=200) {
+    if(navigator.vibrate) navigator.vibrate(duration);
+  }
+
+  // Music setup
+  const music = new Audio('https://cdn.pixabay.com/download/audio/2022/03/22/audio_1d8b3d7d9f.mp3?filename=happy-ukulele-11279.mp3');
+  music.loop = true;
+  music.volume = 0.15;
+
+  // State machine for clicks
+  container.addEventListener('click', () => {
+    clickCount++;
+    if(clickCount === 1) {
+      // Heart grows, screen pink, hearts fly, glitter, confetti, vibrate, music
+      heart.style.transform = 'translate(-50%, -50%) scale(3) rotate(-45deg)';
+      document.body.style.backgroundColor = '#ffc0cb';
+      for(let i=0; i<100; i++) createFloatingHeart();
+      createGlitter();
+      createConfetti();
+      vibrateDevice(300);
+      music.play();
+      giftBox.style.display = 'none';
+    } else if(clickCount === 2) {
+      // Flower rain, rose petals, background changes
+      createRosePetals();
+      document.body.style.background = 'linear-gradient(135deg, #fceabb 0%, #f8b500 100%)';
+      giftBox.style.display = 'block';
+      giftBox.classList.remove('open');
+    } else if(clickCount === 3) {
+      // 3D hearts, glowing stars, magical glow
+      create3DHearts();
+      createStars();
+      container.classList.add('magicGlow');
+    } else if(clickCount === 4) {
+      // Show gift box animation
+      giftBox.classList.add('open');
+      // Hearts, stars, sparks come out
+      for(let i=0; i<50; i++) createFloatingHeart();
+      createGlitter();
+      createGlowingStars();
+    } else if(clickCount === 5) {
+      // Day to night transition, stars, moon glow, hearts continue
+      dayNightOverlay.style.animation = 'dayToNight 10s forwards';
+      createGlowingStars();
+      createBubbles();
+      createFlowers();
+      createButterflies();
+      createClouds();
+    } else if(clickCount === 6) {
+      // Fireworks finale, golden particles, huge heart explosion
+      fireworksContainer.style.display = 'block';
+      fireworksContainer.innerHTML = '';
+      for(let i=0; i<30; i++) {
+        const firework = createEl('div');
+        firework.style.position = 'fixed';
+        firework.style.width = '10px';
+        firework.style.height = '10px';
+        firework.style.borderRadius = '50%';
+        firework.style.background = 'gold';
+        firework.style.top = Math.random()*window.innerHeight + 'px';
+        firework.style.left = Math.random()*window.innerWidth + 'px';
+        firework.style.boxShadow = '0 0 15px 5px gold';
+        firework.style.animation = `fireworkExplode 1.5s ease forwards`;
+        fireworksContainer.appendChild(firework);
+        setTimeout(() => firework.remove(), 1500);
+      }
+      // Heart explosion big
+      heart.style.transform = 'translate(-50%, -50%) scale(5) rotate(-45deg)';
+      setTimeout(() => {
+        fireworksContainer.style.display = 'none';
+        heart.style.transform = 'translate(-50%, -50%) scale(1) rotate(-45deg)';
+        clickCount = 0;
+        document.body.style.background = 'linear-gradient(135deg, #0b0c10 0%, #1f2833 100%)';
+        giftBox.style.display = 'none';
+        container.classList.remove('magicGlow');
+      }, 2000);
+    }
+  });
+
+  // Gift box click
+  giftBox.addEventListener('click', () => {
+    alert('Ein wunderschönes Geschenk für dich, Mama! ❤️');
+  });
+
+  // Initial setup
+  giftBox.style.display = 'none';
+  fireworksContainer.style.display = 'none';
+
+  // Firework animation keyframes
+  const styleSheet = document.styleSheets[0];
+  styleSheet.insertRule(`
+    @keyframes fireworkExplode {
+      0% {transform: scale(0); opacity: 1;}
+      100% {transform: scale(3); opacity: 0;}
+    }
+  `, styleSheet.cssRules.length);
+
+  // Accessibility: allow keyboard activation
+  container.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      container.click();
+    }
+  });
+
+  // Start background animations
+  createClouds();
+  createGlowingStars();
+  createBubbles();
+  createFlowers();
+  createButterflies();
+</script>
+
+</body>
+</html>
